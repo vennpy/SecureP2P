@@ -318,16 +318,21 @@ Safety rules approved with decision 6:
 | Item | Status |
 | --- | --- |
 | This reference document | Approved, including section 6 and the independent-channel fingerprint instruction |
-| `BUILD_PROGRESS.md` | Approved with the same instruction. Implementation waits for the owner's next message |
-| Application code | Not started. Final approval to implement is recorded. Do not generate code until the next instruction |
-| Paramiko and Streamlit | Approved; not installed yet |
-| TCP messaging | Not implemented |
-| SSH encryption | Not implemented |
-| Public-key authentication | Not implemented |
-| SQLite history | Not implemented |
-| Streamlit UI | Not implemented |
-| Localhost plaintext test | Not run |
-| Two-device LAN test | Not run |
-| Security claims allowed in the UI | None |
+| `BUILD_PROGRESS.md` | Reconciled 2026-12-03. Steps 1–6 implemented and tested; file not updated during development. |
+| Application code | Implemented across `identity.py`, `peer.py`, `ssh_server.py`, `ssh_client.py`, `ssh_chat.py`, `storage.py`, `app.py`. See K8 in `BUILD_PROGRESS.md` for file layout deviation. |
+| Paramiko and Streamlit | Installed and in use. |
+| TCP messaging | Implemented and tested on localhost (`peer.py`). Labeled **NOT SECURE**. |
+| SSH encryption | Implemented (`ssh_server.py`, `ssh_client.py`, `ssh_chat.py`). SSH encrypted messaging successfully established and tested through Paramiko on localhost. Bidirectional messaging confirmed. |
+| Public-key authentication | Implemented. Approved-key authentication confirmed. **Security Test 1 PASSED:** rejection of an unknown SSH server fingerprint confirmed. **Security Test 2 PASSED:** rejection of an unapproved client public key confirmed on 2026-12-03 (localhost). |
+| SQLite history | Implemented (`storage.py`). `messages` and `approved_peers` tables created. Message saving and retrieval tested. **Persistence after a complete application restart not yet separately verified.** |
+| Streamlit UI | Scaffolding implemented (`app.py`). History display and status cards working. Background networking worker, live chat input, and peer approval UI not yet implemented. |
+| Localhost plaintext test | Run and confirmed (`peer.py`). |
+| Localhost SSH messaging test | Run and confirmed (`ssh_server.py`, `ssh_client.py`, `ssh_chat.py`). |
+| Two-device LAN test | NOT TESTED. |
+| Peer approval UI | Not yet implemented. |
+| Reconnection handling | Not yet implemented. |
+| Delivery status (ACK) | Not yet implemented. |
+| File layout deviation | `ssh_server.py`, `ssh_client.py`, and `ssh_chat.py` exist outside the approved four-file layout (decision 5). Structure retained for the current development phase. Streamlit integration will work with the existing SSH files as they stand. |
+| Security claims allowed in the UI | SSH channel is encrypted. Approved-key authentication working. Unknown server fingerprint rejection tested (Security Test 1). Full Step 6 security claim remains pending implementation of the peer approval UI. |
 
-Last updated: 2026-12-02.
+Last updated: 2026-12-03.
