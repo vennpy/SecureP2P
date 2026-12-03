@@ -1,0 +1,15 @@
+
+.venv/
+venv/
+identity/
+messages.db
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+.env
+.env.*
+.vscode/
+.DS_Store
+Thumbs.db
